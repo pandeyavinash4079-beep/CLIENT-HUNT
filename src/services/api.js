@@ -1,3 +1,5 @@
+import { handleStaticFallback } from './staticFallback';
+
 const API_BASE = '/api';
 
 export class ApiError extends Error {
@@ -23,7 +25,19 @@ async function request(path, options = {}) {
     fetchOptions.body = JSON.stringify(body);
   }
 
-  const res = await fetch(`${API_BASE}${path}`, fetchOptions);
+  let res;
+  try {
+    res = await fetch(`${API_BASE}${path}`, fetchOptions);
+  } catch {
+    return handleStaticFallback(path, options, ApiError);
+  }
+
+  const contentType = res.headers.get('content-type') || '';
+  if (!contentType.includes('application/json')) {
+    // Deployed on static CDN without /api backend server — fall back cleanly to static client store
+    return handleStaticFallback(path, options, ApiError);
+  }
+
   let data = null;
   try {
     data = await res.json();
