@@ -4,7 +4,7 @@
 
 MODAVÉ is a modern B2C fashion e-commerce web application built for **FREELANTHROPY**, designed to simulate a functional online fashion retail business across curated apparel, footwear, eyewear, fragrance, and accessories.
 
-**Live Demo:** [https://client-hunt04-git-main-s-stream.vercel.app](https://client-hunt04-git-main-s-stream.vercel.app)  
+**Live Demo:** [https://client-hunt04.vercel.app](https://client-hunt04.vercel.app)  
 **Repository:** [https://github.com/pandeyavinash4079-beep/CLIENT-HUNT](https://github.com/pandeyavinash4079-beep/CLIENT-HUNT)
 
 ---
